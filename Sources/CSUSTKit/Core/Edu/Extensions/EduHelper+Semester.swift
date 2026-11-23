@@ -16,19 +16,22 @@ extension EduHelper {
             throw EduHelperError.semesterStartDateRetrievalFailed("未找到学期首日表")
         }
         let rows = try table.select("tr")
-        guard rows.count > 1 else {
+        guard rows.count > 2 else {
             throw EduHelperError.semesterStartDateRetrievalFailed("学期首日表行数不足")
         }
-        let targetRow = rows[1]
+        let targetRow = rows[2]
         let cols = try targetRow.select("td")
         guard cols.count > 1 else {
             throw EduHelperError.semesterStartDateRetrievalFailed("目标行列数不足")
         }
-        let startDateText = try cols[1].attr("title").trim()
+        let secondWeekDateText = try cols[1].attr("title").trim()
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy年MM月dd"
-        guard let startDate = dateFormatter.date(from: startDateText) else {
-            throw EduHelperError.semesterStartDateRetrievalFailed("无法解析学期首日: \(startDateText)")
+        guard let secondWeekDate = dateFormatter.date(from: secondWeekDateText) else {
+            throw EduHelperError.semesterStartDateRetrievalFailed("无法解析第二周周日日期: \(secondWeekDateText)")
+        }
+        guard let startDate = dateFormatter.calendar.date(byAdding: .day, value: -7, to: secondWeekDate) else {
+            throw EduHelperError.semesterStartDateRetrievalFailed("无法回推学期首日")
         }
         return startDate
     }
