@@ -18,6 +18,10 @@ extension ChaoxingHelper {
             .unsubmitted, .pendingReview, .completed, .pendingPeerReview, .peerReviewed,
         ]
 
+        private static let actionRequiredStatuses: Set<Self> = [
+            .unsubmitted, .pendingPeerReview,
+        ]
+
         /// 学习通的状态文本
         public var text: String {
             switch self {
@@ -28,6 +32,10 @@ extension ChaoxingHelper {
             case .peerReviewed: "已互评"
             case .custom(let statusText): statusText
             }
+        }
+
+        internal var requiresAction: Bool {
+            Self.actionRequiredStatuses.contains(self)
         }
 
         internal init(text: String) {

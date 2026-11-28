@@ -16,6 +16,11 @@ extension ChaoxingHelper {
         /// 详情页链接
         public let detailURL: String
 
+        /// 是否有截止时间且需要学生操作
+        public var needsAction: Bool {
+            deadline != nil && status.requiresAction
+        }
+
         public init(
             title: String,
             status: AssignmentStatus,
