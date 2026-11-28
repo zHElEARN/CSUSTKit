@@ -87,14 +87,11 @@ public class ChaoxingHelper: BaseHelper {
             }
 
             let statusText = try detailSpans[0].text().trim()
-            guard let status = AssignmentStatus(rawValue: statusText) else {
-                throw ChaoxingHelperError.assignmentsRetrievalFailed("未知的作业状态: \(statusText)")
-            }
 
             assignments.append(
                 Assignment(
                     title: try titleElement.text().trim(),
-                    status: status,
+                    status: AssignmentStatus(text: statusText),
                     courseName: try detailSpans[1].text().trim(),
                     deadline: try remainingText.map { try Self.parseDeadline($0, now: now) },
                     iconURL: iconURL,

@@ -16,9 +16,6 @@ extension ChaoxingHelper {
         /// 详情页链接
         public let detailURL: String
 
-        /// 是否已完成
-        public var isCompleted: Bool { status == .completed }
-
         public init(
             title: String,
             status: AssignmentStatus,
